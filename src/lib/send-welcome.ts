@@ -1,5 +1,5 @@
 import { Resend } from "resend";
-import { agenda, event, siteAddress } from "@/content/event";
+import { agenda, event, siteAddress, venueAddress } from "@/content/event";
 import { greetingName, SIGNATORY } from "@/lib/confirmation-email";
 import { DEFAULT_FROM, DEFAULT_REPLY_TO, type SendResult } from "@/lib/send-confirmation";
 import { welcomeEmail } from "@/lib/welcome-email";
@@ -13,11 +13,13 @@ export async function sendWelcome(to: string, name: string): Promise<SendResult>
   const key = process.env.RESEND_API_KEY;
   if (!key) return { sent: false, reason: "RESEND_API_KEY is not set" };
 
-  const { subject, html, text } = welcomeEmail({ greeting: greetingName(name) }, {
+  const { subject, html, text } = welcomeEmail({ greeting: greetingName(name), name: name.trim(), email: to }, {
     venue: [event.venue, event.city].filter(Boolean).join(", "),
     agenda,
     siteUrl: siteAddress,
     signatory: SIGNATORY,
+    start: event.start,
+    address: venueAddress,
   });
   const { data, error } = await new Resend(key).emails.send({
     from: process.env.CONFIRMATION_FROM || DEFAULT_FROM,

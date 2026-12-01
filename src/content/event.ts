@@ -33,6 +33,16 @@ export const event: EventDetails = {
   registrationUrl: null,
 };
 
+/** T-Hub's postal address, for the event card Gmail shows on the check-in email (src/lib/welcome-email.ts).
+ *  1 Dec 2026: Raidurgam is confirmed; the PIN code 500081 is still to be checked against T-Hub's own listing. */
+export const venueAddress = {
+  street: "T-Hub, Knowledge City Road, Raidurgam",
+  locality: "Hyderabad",
+  region: "Telangana",
+  postalCode: "500081",
+  country: "IN",
+};
+
 /** The event's own address, for links that travel (a forwarded invitation, the calendar file). */
 export const siteAddress = "https://thenextorder.events";
 

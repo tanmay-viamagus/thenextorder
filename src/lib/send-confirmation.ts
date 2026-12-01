@@ -13,7 +13,10 @@ import { confirmationEmail } from "@/lib/confirmation-email";
  * CONFIRMATION_REPLY_TO override them. Without a key nothing is sent and the
  * registration is unaffected — it is already saved by the time this runs.
  */
-export const DEFAULT_FROM = "Shreenath Rao <host@thenextorder.events>";
+// 1 Dec 2026: sent as "The NEXT Order", not "Shreenath Rao". Microsoft 365 at viamagus.com (and any company that
+// protects its executives' names) junks mail that carries the CEO's name from an outside domain; the letter inside
+// is still signed by him.
+export const DEFAULT_FROM = "The NEXT Order <host@thenextorder.events>";
 export const DEFAULT_REPLY_TO = "shreenath@viamagusselect.ai";
 
 const BROCHURE = path.join(process.cwd(), "src/assets/the-next-order-brochure.pdf");

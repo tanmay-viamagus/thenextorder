@@ -40,7 +40,7 @@ const digits = (s: string) => s.replace(/\D/g, "");
 
 /** Every word must match somewhere: name, company, email, phone, list or role. Numbers match phone digits too. */
 function found(g: Guest, words: string[]) {
-  const hay = fold(`${g.name} ${g.organisation} ${g.email} ${g.phone} ${g.list} ${g.part ?? ""}`);
+  const hay = fold(`${g.name} ${g.designation} ${g.organisation} ${g.email} ${g.phone} ${g.list} ${g.part ?? ""}`);
   const phone = digits(g.phone);
   return words.every((w) => hay.includes(w) || (/^\+?[\d-]{3,}$/.test(w) && !!phone && phone.includes(digits(w))));
 }
@@ -137,11 +137,12 @@ export function CheckinDesk({ initial, failed }: { initial: Guest[]; failed: boo
     const d = Object.fromEntries(new FormData(form)) as Record<string, string>;
     setBusy(true);
     try {
-      const j = await post({ action: "walkin", name: d.name ?? "", organisation: d.organisation ?? "", email: d.email ?? "", phone: d.phone ?? "" });
+      const j = await post({ action: "walkin", name: d.name ?? "", designation: d.designation ?? "", organisation: d.organisation ?? "", email: d.email ?? "", phone: d.phone ?? "" });
       const g: Guest = {
         key: j.key!,
         kind: "walkin",
         name: (d.name ?? "").trim(),
+        designation: (d.designation ?? "").trim(),
         organisation: (d.organisation ?? "").trim(),
         email: (d.email ?? "").trim(),
         phone: (d.phone ?? "").trim(),
@@ -249,23 +250,27 @@ export function CheckinDesk({ initial, failed }: { initial: Guest[]; failed: boo
           }}
         >
           <p className="ci__wk">
-            <b>Walk-in guest.</b> Someone who isn’t on the list: they’re saved and marked as arrived. With an email, they get the welcome email too.
+            <b>Walk-in guest.</b> Someone who isn’t on the list: they’re saved, marked as arrived and sent the welcome email. Every field is needed except organisation.
           </p>
           <label>
             <span>Name</span>
             <input name="name" required defaultValue={prefill(q).name ?? ""} autoComplete="off" autoFocus />
           </label>
           <label>
-            <span>Organisation</span>
+            <span>Designation</span>
+            <input name="designation" required autoComplete="off" placeholder="e.g. VP Engineering" />
+          </label>
+          <label>
+            <span>Organisation (optional)</span>
             <input name="organisation" autoComplete="off" />
           </label>
           <label>
-            <span>Phone (optional)</span>
-            <input name="phone" type="tel" inputMode="tel" defaultValue={prefill(q).phone ?? ""} autoComplete="off" />
+            <span>Phone</span>
+            <input name="phone" type="tel" inputMode="tel" required pattern="\+?[\d\s().\-]{6,}" title="A phone number, at least 6 digits" defaultValue={prefill(q).phone ?? ""} autoComplete="off" />
           </label>
           <label>
-            <span>Work email (optional)</span>
-            <input name="email" type="email" inputMode="email" defaultValue={prefill(q).email ?? ""} autoComplete="off" />
+            <span>Work email</span>
+            <input name="email" type="email" inputMode="email" required defaultValue={prefill(q).email ?? ""} autoComplete="off" />
           </label>
           <div className="ci__wa">
             <button type="submit" className="ci__btn ci__btn--in" disabled={busy}>
@@ -313,7 +318,7 @@ export function CheckinDesk({ initial, failed }: { initial: Guest[]; failed: boo
             <li key={g.key} className={g.arrivedAt ? "is-here" : g.reply === "no" ? "is-no" : ""}>
               <div className="ci__who">
                 <p className="ci__n">{g.name}</p>
-                <p className="ci__o">{[g.organisation, g.email, g.phone].filter(Boolean).join(" · ") || "No details"}</p>
+                <p className="ci__o">{[g.designation, g.organisation, g.email, g.phone].filter(Boolean).join(" · ") || "No details"}</p>
                 <p className="ci__tags">
                   {g.kind === "speaker" ? <span className="ci__tag ci__tag--stage">{g.part || "On stage"}</span> : null}
                   {g.reply ? <span className={`ci__tag ci__tag--${g.reply}`}>RSVP {REPLY[g.reply]}</span> : null}

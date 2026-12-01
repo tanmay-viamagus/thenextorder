@@ -4,7 +4,7 @@ import { listGuests } from "@/lib/attendance";
 export async function GET() {
   const guests = await listGuests();
   const time = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" });
-  const cols = ["attended", "arrived_ist", "name", "organisation", "email", "phone", "rsvp", "list", "on_stage", "welcome_email"] as const;
+  const cols = ["attended", "arrived_ist", "name", "designation", "organisation", "email", "phone", "rsvp", "list", "on_stage", "welcome_email"] as const;
   const cell = (v: unknown) => {
     let s = v == null ? "" : String(v);
     // neutralise spreadsheet formulas
@@ -18,6 +18,7 @@ export async function GET() {
         g.arrivedAt ? "yes" : "no",
         g.arrivedAt ? time.format(new Date(g.arrivedAt)) : "",
         g.name,
+        g.designation,
         g.organisation,
         g.email,
         g.phone,

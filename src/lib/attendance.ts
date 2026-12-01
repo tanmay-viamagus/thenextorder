@@ -26,6 +26,8 @@ export type Guest = {
   kind: GuestKind;
   name: string;
   organisation: string;
+  /** job title, for walk-ins (required at the desk since 1 Dec) */
+  designation: string;
   email: string;
   /** phone number, for walk-ins who gave one */
   phone: string;
@@ -41,7 +43,7 @@ export type Guest = {
   arrivedAt: string | null;
 };
 
-type Row = { key: string; kind: GuestKind; name: string; organisation: string; email: string; phone: string | null; arrived_at: string };
+type Row = { key: string; kind: GuestKind; name: string; organisation: string; designation: string | null; email: string; phone: string | null; arrived_at: string };
 
 let ready: Promise<unknown> | null = null;
 function ensureTable() {
@@ -56,6 +58,7 @@ function ensureTable() {
       arrived_at timestamptz NOT NULL DEFAULT now()
     )`;
     await q`ALTER TABLE attendance ADD COLUMN IF NOT EXISTS phone text NOT NULL DEFAULT ''`;
+    await q`ALTER TABLE attendance ADD COLUMN IF NOT EXISTS designation text NOT NULL DEFAULT ''`;
     await q`CREATE TABLE IF NOT EXISTS welcome_emails (
       email text PRIMARY KEY,
       name text NOT NULL,
@@ -111,6 +114,7 @@ export async function listGuests(): Promise<Guest[]> {
         kind: "speaker",
         name: p.name,
         organisation: p.company ?? "",
+        designation: "",
         email: "",
         phone: "",
         welcomed: false,
@@ -130,6 +134,7 @@ export async function listGuests(): Promise<Guest[]> {
       kind: "rsvp",
       name: r.name,
       organisation: r.organisation,
+      designation: "",
       email: r.email,
       phone: "",
       welcomed: sent(r.email),
@@ -146,6 +151,7 @@ export async function listGuests(): Promise<Guest[]> {
         kind: "walkin",
         name: r.name,
         organisation: r.organisation,
+        designation: r.designation ?? "",
         email: r.email,
         phone: r.phone ?? "",
         welcomed: sent(r.email),
@@ -177,10 +183,10 @@ export async function undoCheckIn(key: string) {
 }
 
 /** Adds someone who wasn't on the list, already arrived. */
-export async function addWalkIn(d: { name: string; organisation: string; email: string; phone: string }): Promise<string> {
+export async function addWalkIn(d: { name: string; designation: string; organisation: string; email: string; phone: string }): Promise<string> {
   await ensureTable();
   const key = `walkin:${randomUUID()}`;
-  await sql()`INSERT INTO attendance (key, kind, name, organisation, email, phone) VALUES (${key}, 'walkin', ${d.name}, ${d.organisation}, ${d.email}, ${d.phone})`;
+  await sql()`INSERT INTO attendance (key, kind, name, designation, organisation, email, phone) VALUES (${key}, 'walkin', ${d.name}, ${d.designation}, ${d.organisation}, ${d.email}, ${d.phone})`;
   return key;
 }
 

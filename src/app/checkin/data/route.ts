@@ -5,7 +5,8 @@ import { sendWelcome } from "@/lib/send-welcome";
  * /checkin/data — the registration desk's list and its actions. Behind the
  * desk password (src/proxy.ts), like the page.
  *   GET  → { guests }
- *   POST { action: "in" | "undo", key }  or  { action: "walkin", name, organisation, email, phone }
+ *   POST { action: "in" | "undo", key }  or  { action: "walkin", name, designation, organisation, email, phone }
+ * A walk-in needs a name, designation, work email and phone (1 Dec 2026); organisation is optional.
  * Checking someone in (or adding a walk-in with an email) sends them the
  * welcome email, once per address; the reply says how that went (welcome).
  */
@@ -47,10 +48,14 @@ export async function POST(req: Request) {
       return Response.json({ ok: true, welcome: await welcome(r.guest, sendWelcome) });
     }
     if (action === "walkin") {
-      const d = { name: s("name", 120), organisation: s("organisation", 160), email: s("email", 200).toLowerCase(), phone: s("phone", 40) };
-      if (!d.name) return Response.json({ ok: false, error: "Add their name." }, { status: 400 });
-      if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return Response.json({ ok: false, error: "That email doesn’t look right. Leave it blank if unsure." }, { status: 400 });
-      if (d.phone && !/^\+?[\d\s().-]{6,}$/.test(d.phone)) return Response.json({ ok: false, error: "That phone number doesn’t look right. Leave it blank if unsure." }, { status: 400 });
+      const d = { name: s("name", 120), designation: s("designation", 120), organisation: s("organisation", 160), email: s("email", 200).toLowerCase(), phone: s("phone", 40) };
+      const bad = (error: string) => Response.json({ ok: false, error }, { status: 400 });
+      if (!d.name) return bad("Add their name.");
+      if (!d.designation) return bad("Add their designation.");
+      if (!d.phone) return bad("Add their phone number.");
+      if (!/^\+?[\d\s().-]{6,}$/.test(d.phone)) return bad("That phone number doesn’t look right.");
+      if (!d.email) return bad("Add their work email.");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return bad("That email doesn’t look right.");
       const newKey = await addWalkIn(d);
       return Response.json({ ok: true, key: newKey, welcome: await welcome(d, sendWelcome) });
     }
