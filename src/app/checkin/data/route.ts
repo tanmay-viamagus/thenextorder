@@ -1,4 +1,4 @@
-import { addWalkIn, checkIn, listGuests, undoCheckIn, welcome } from "@/lib/attendance";
+import { addWalkIn, checkIn, listGuests, relevance, undoCheckIn, welcome } from "@/lib/attendance";
 import { sendWelcome } from "@/lib/send-welcome";
 
 /**
@@ -9,6 +9,7 @@ import { sendWelcome } from "@/lib/send-welcome";
  * A walk-in needs a name, designation, work email and phone (1 Dec 2026); organisation is optional.
  * Checking someone in (or adding a walk-in with an email) sends them the
  * welcome email, once per address; the reply says how that went (welcome).
+ * A walk-in's reply also says whether they are on the relevant list (relevant, relevantNote).
  */
 const noStore = { "Cache-Control": "no-store" };
 
@@ -57,7 +58,7 @@ export async function POST(req: Request) {
       if (!d.email) return bad("Add their work email.");
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return bad("That email doesn’t look right.");
       const newKey = await addWalkIn(d);
-      return Response.json({ ok: true, key: newKey, welcome: await welcome(d, sendWelcome) });
+      return Response.json({ ok: true, key: newKey, welcome: await welcome(d, sendWelcome), ...relevance(d) });
     }
     return Response.json({ ok: false, error: "Unknown action." }, { status: 400 });
   } catch (e) {

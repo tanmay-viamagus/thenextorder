@@ -64,6 +64,7 @@
 .ci__tag--tentative { background: #fdf3dc; color: #8a5a00; }
 .ci__tag--no { background: #f6e5e8; color: #8f1d33; }
 .ci__tag--mail { background: #e8eefc; color: #2446a6; }
+.ci__tag--relevant { background: #fff4d6; color: #7a4a00; box-shadow: inset 0 0 0 1px #e9c46a; font-weight: 700; } /* organisers' relevant list: amber, boxed */
 .ci__list-name { font-size: 0.74rem; color: var(--ci-muted); }
 
 .ci__btn { flex: none; font: inherit; font-weight: 700; font-size: 1rem; min-height: 48px; padding: 0 18px; border-radius: 12px; border: 0; cursor: pointer; }

@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { allSpeakers, speakerGroups } from "@/content/speakers";
+import { findRelevant, relevantDetail } from "@/content/relevant";
 import { listName } from "@/content/rsvp";
 import { sql } from "@/lib/db";
 import type { Reply } from "@/lib/rsvp";
@@ -41,6 +42,10 @@ export type Guest = {
   part: string | null;
   /** ISO time of arrival, or null */
   arrivedAt: string | null;
+  /** on the organisers' relevant list (content/relevant.ts), matched by email or name */
+  relevant: boolean;
+  /** the list's fit and note for them, e.g. "Fit: Good · HR Head", or "" */
+  relevantNote: string;
 };
 
 type Row = { key: string; kind: GuestKind; name: string; organisation: string; designation: string | null; email: string; phone: string | null; arrived_at: string };
@@ -122,6 +127,7 @@ export async function listGuests(): Promise<Guest[]> {
         list: "On stage",
         part: [p.part, g.title].filter(Boolean).join(" · "),
         arrivedAt: at(key),
+        ...relevance({ name: p.name, email: "" }),
       });
     }
   const onStage = new Set(allSpeakers.map((p) => p.name.toLowerCase()));
@@ -142,6 +148,7 @@ export async function listGuests(): Promise<Guest[]> {
       list: listName(r.source),
       part: null,
       arrivedAt: at(key),
+      ...relevance(r),
     });
   }
   for (const r of rows)
@@ -159,8 +166,16 @@ export async function listGuests(): Promise<Guest[]> {
         list: "Walk-in",
         part: null,
         arrivedAt: new Date(r.arrived_at).toISOString(),
+        // a relevant guest added at the desk is tagged too
+        ...relevance(r),
       });
   return guests;
+}
+
+/** Whether a guest (walk-ins too) is on the organisers' relevant list. */
+export function relevance(g: { name: string; email: string }): { relevant: boolean; relevantNote: string } {
+  const p = findRelevant(g);
+  return { relevant: !!p, relevantNote: p ? relevantDetail(p) : "" };
 }
 
 /** Marks a listed guest as arrived (a second tap keeps the first time). */

@@ -10,7 +10,7 @@ import type { Guest } from "@/lib/attendance";
  * the desk stay in step; a tap shows at once and is saved in the background.
  * Checking a guest in sends them the welcome email (once per address).
  */
-type Filter = "all" | "yes" | "tentative" | "no" | "stage" | "walkin" | "here" | "waiting";
+type Filter = "all" | "yes" | "tentative" | "no" | "stage" | "walkin" | "relevant" | "here" | "waiting";
 
 const FILTERS: { k: Filter; label: string }[] = [
   { k: "all", label: "Everyone" },
@@ -21,6 +21,7 @@ const FILTERS: { k: Filter; label: string }[] = [
   { k: "no", label: "Said no" },
   { k: "stage", label: "On stage" },
   { k: "walkin", label: "Walk-ins" },
+  { k: "relevant", label: "Relevant" },
 ];
 
 const REPLY: Record<string, string> = { yes: "Yes", tentative: "Tentative", no: "No" };
@@ -33,6 +34,7 @@ const match = (g: Guest, f: Filter) =>
   (f === "waiting" && !g.arrivedAt && g.reply !== "no") ||
   (f === "stage" && g.kind === "speaker") ||
   (f === "walkin" && g.kind === "walkin") ||
+  (f === "relevant" && g.relevant) ||
   g.reply === f;
 
 const fold = (s: string) => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -57,7 +59,7 @@ type Welcome = "sent" | "already" | "no-email" | "failed";
 
 async function post(body: Record<string, string>) {
   const r = await fetch("/checkin/data", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-  const j = (await r.json().catch(() => ({}))) as { ok?: boolean; error?: string; key?: string; welcome?: Welcome };
+  const j = (await r.json().catch(() => ({}))) as { ok?: boolean; error?: string; key?: string; welcome?: Welcome; relevant?: boolean; relevantNote?: string };
   if (!r.ok || !j.ok) throw new Error(j.error || "Couldn’t save that. Check the connection and try again.");
   return j;
 }
@@ -151,6 +153,8 @@ export function CheckinDesk({ initial, failed }: { initial: Guest[]; failed: boo
         list: "Walk-in",
         part: null,
         arrivedAt: new Date().toISOString(),
+        relevant: !!j.relevant,
+        relevantNote: j.relevantNote ?? "",
       };
       setGuests((all) => [...all, g]);
       form.reset();
@@ -320,6 +324,11 @@ export function CheckinDesk({ initial, failed }: { initial: Guest[]; failed: boo
                 <p className="ci__n">{g.name}</p>
                 <p className="ci__o">{[g.designation, g.organisation, g.email, g.phone].filter(Boolean).join(" · ") || "No details"}</p>
                 <p className="ci__tags">
+                  {g.relevant ? (
+                    <span className="ci__tag ci__tag--relevant" title={g.relevantNote || "On the organisers’ relevant list"}>
+                      Relevant
+                    </span>
+                  ) : null}
                   {g.kind === "speaker" ? <span className="ci__tag ci__tag--stage">{g.part || "On stage"}</span> : null}
                   {g.reply ? <span className={`ci__tag ci__tag--${g.reply}`}>RSVP {REPLY[g.reply]}</span> : null}
                   {g.kind === "walkin" ? <span className="ci__tag">Walk-in</span> : null}
