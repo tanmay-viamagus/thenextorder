@@ -20,16 +20,7 @@ export function FilmOverlay() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const show = () => {
-      setOpen(true);
-      // phones: go fullscreen and landscape where the browser allows it (ignored elsewhere)
-      if (window.matchMedia("(max-width: 899px)").matches) {
-        document.documentElement
-          .requestFullscreen?.()
-          .then(() => (screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void> }).lock?.("landscape"))
-          .catch(() => {});
-      }
-    };
+    const show = () => setOpen(true);
     window.addEventListener(OPEN_FILM, show);
     return () => window.removeEventListener(OPEN_FILM, show);
   }, []);
@@ -50,6 +41,16 @@ export function FilmOverlay() {
     <div className="film-overlay" role="dialog" aria-modal="true" aria-label="The NEXT Order — the film">
       <FilmPlayer
         mode="overlay"
+        onStarted={() => {
+          // phones: then go fullscreen and landscape where the browser allows it (ignored elsewhere). After the
+          // film has started, because fullscreen uses up the tap that lets the film play with sound.
+          if (window.matchMedia("(max-width: 899px)").matches) {
+            document.documentElement
+              .requestFullscreen?.()
+              .then(() => (screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void> }).lock?.("landscape"))
+              .catch(() => {});
+          }
+        }}
         onClose={() => {
           setOpen(false);
           window.dispatchEvent(new Event(CLOSE_FILM));

@@ -249,7 +249,7 @@ export function Evening() {
             <p className="sy__ft">
               See what’s <span>changing.</span>
             </p>
-            <p className="sy__fd">The old order, the shift, and how Viamagus is building for what comes next.</p>
+            <p className="sy__fd">The question, the people on stage, and three practices: Operate, Modernize, Hire.</p>
             <FilmButton className="fl__btn sy__play">
               <span className="fl__btnplay" aria-hidden="true">
                 <span className="tri" />

@@ -1,23 +1,23 @@
 /**
- * The 42-second event-screen film, on the storyboard from the brief.
- * 16:9, readable without sound, and it loops: the last second wipes back to
- * paper, where the title begins. docs/film-storyboard.md documents it.
+ * The film: a 24-second cut of the event's own doors film (Q1, the LED cue), for the site. 1920 × 800 (the venue
+ * LED's 2.4 : 1), cut on a 120 BPM grid so the soundtrack's hits land on the cuts, and it ends on the three
+ * practices in their order: Operate (Synthia AI) · Modernize (Velocity AI) · Hire (Viamagus Select).
+ * The source rolls a leftover "Build." past before the words settle; this cut skips it (the words fade in together).
  */
-export type FilmSceneId = "title" | "old" | "inflection" | "build" | "operate" | "scale" | "converge" | "close";
+export type FilmSceneId = "title" | "question" | "stage" | "practices";
 
-export type FilmScene = { id: FilmSceneId; start: number; end: number };
+export type FilmScene = { id: FilmSceneId; start: number; end: number; label: string };
 
-export const FILM_DURATION = 42;
+export const FILM_DURATION = 24;
+
+export const FILM_SRC = "/film/the-next-order.mp4";
+export const FILM_POSTER = "/film/the-next-order-poster.jpg";
 
 export const filmScenes: FilmScene[] = [
-  { id: "title", start: 0, end: 4 },
-  { id: "old", start: 4, end: 9 },
-  { id: "inflection", start: 9, end: 15 },
-  { id: "build", start: 15, end: 20 },
-  { id: "operate", start: 20, end: 25 },
-  { id: "scale", start: 25, end: 30 },
-  { id: "converge", start: 30, end: 36 },
-  { id: "close", start: 36, end: 42 },
+  { id: "title", start: 0, end: 4, label: "The NEXT Order" },
+  { id: "question", start: 4, end: 10, label: "The question" },
+  { id: "stage", start: 10, end: 16, label: "On stage" },
+  { id: "practices", start: 16, end: 24, label: "Operate · Modernize · Hire" },
 ];
 
 export const sceneAtTime = (t: number) =>

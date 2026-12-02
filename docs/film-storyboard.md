@@ -1,3 +1,8 @@
+> **Replaced 2 December 2026.** The site no longer plays the coded film described below. "Play the film" now
+> plays a 24-second video cut from the event's own doors film (the LED cue Q1), with an original soundtrack:
+> `public/film/the-next-order.mp4`, timings in `src/content/film.ts`. It ends on the practices in their order,
+> Operate (Synthia AI) · Modernize (Velocity AI) · Hire (Viamagus Select). This document is kept for the record.
+
 # The film — storyboard (42 s, 16:9, loops, readable without sound)
 
 The film is browser-rendered at `/film`, not a video file. It plays on a 1920×1080 stage that scales to any screen. It reuses the site's own artwork: the shifting grid and the three practice diagrams. The timeline lives in `src/content/film.ts`, and the motion in `src/styles/film-player.css`.
