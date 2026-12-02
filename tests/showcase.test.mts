@@ -15,7 +15,7 @@ const unique = (list: string[], what: string) => {
   }
 };
 
-test("every speaker has a name, and is listed once", () => {
+test("every speaker has a name, is listed once per group, and has the same details wherever listed", () => {
   unique(speakerGroups.map((g) => g.title), "group");
   for (const g of speakerGroups) {
     assert.ok(g.title.trim(), "a group needs a title");
@@ -26,7 +26,17 @@ test("every speaker has a name, and is listed once", () => {
       if (p.part !== undefined) assert.ok(p.part.trim(), `${p.name}: leave part out rather than empty`);
     }
   }
-  unique(speakerGroups.flatMap((g) => g.people.map((p) => p.name)), "speaker");
+  // someone can be on two parts of the programme (Amith hosts and is on the technology panel): once per group,
+  // and the same designation, company, photo and bio in each place
+  for (const g of speakerGroups) unique(g.people.map((p) => p.name), `speaker in ${g.title}`);
+  const first = new Map<string, (typeof speakerGroups)[number]["people"][number]>();
+  for (const p of speakerGroups.flatMap((g) => g.people)) {
+    const q = first.get(p.name.toLowerCase());
+    if (!q) first.set(p.name.toLowerCase(), p);
+    else
+      for (const k of ["role", "company", "photo", "linkedin", "bio"] as const)
+        assert.equal(p[k], q[k], `${p.name}: ${k} differs between the groups they are listed in`);
+  }
 });
 
 test("every speaker's photo is in public/speakers/ and LinkedIn link is a profile", () => {

@@ -74,6 +74,9 @@ export const speakersCopy = {
 // LinkedIn: every profile as the team recorded it when inviting them (Corner, Event, invitees; checked 12 Nov).
 // Rashi Srivastava's is the one the team used (two profiles carry her name and Qentelli). Saurabh Bali's recorded
 // link (linkedin.com/in/saurabhbali5) returned "not found" on 20 Nov, so his card has none until the right one is supplied.
+// 2 Dec 2026: the technology panel's designations and bios (moderator and all five panelists, Amith in both his
+// places) as in the organisers' "The_Next_Order_Tech_and_Leadership_Panel(Updated)" brief (updated 1 Dec), in the site's
+// third-person style. Amith's designation there is "Co-founder & Chief Experience Officer".
 const lineUp: SpeakerGroup[] = [
   {
     title: "Keynote",
@@ -115,7 +118,7 @@ const lineUp: SpeakerGroup[] = [
         company: "Qentelli",
         photo: "/speakers/rashi-srivastava.jpg",
         linkedin: "https://www.linkedin.com/in/rashisrivastava1",
-        bio: "Rashi Srivastava is Global Chief Digital Officer at Qentelli, which she joined as its first employee in 2015 and helped scale into a global digital transformation company of 1,500+ people. With over two decades in technology across Kyocera, Wipro and Cigniti, she sits on the NASSCOM Regional Council, co-chairs the FTCCI Women’s Wing and mentors startups.",
+        bio: "Rashi Srivastava is Global Chief Digital Officer at Qentelli, which she joined as its first employee in 2015 and helped scale into a global digital transformation company of 1,700+ people across India, the US and Australia. She oversees service delivery, solution engineering and innovation, including an R&D lab behind six patent-pending AI and automation solutions. With over two decades in technology across Kyocera, Wipro and Cigniti, she sits on the NASSCOM Regional Council, co-chairs the FTCCI Women’s Wing and mentors startups.",
       },
       {
         name: "Anurag Garg",
@@ -123,40 +126,40 @@ const lineUp: SpeakerGroup[] = [
         company: "Ryan",
         photo: "/speakers/anurag-garg.jpg",
         linkedin: "https://www.linkedin.com/in/agarg01",
-        bio: "Anurag Garg is Senior Vice President, GCC and Regional Technology Leader at Ryan. An engineering executive with over 25 years of global leadership, he has built and scaled three Global Capability Centres from zero to 1,500+ engineers. At Experian, he established the Hyderabad Global Innovation Center and directed engineering for Ascend, its cloud-native credit analytics platform.",
+        bio: "Anurag Garg is Senior Vice President, GCC and Regional Technology Leader at Ryan, the world’s largest independent tax technology and advisory firm, where he drives cloud modernisation, AI transformation and data governance. In over 25 years in engineering, he has built and scaled three GCCs to more than 1,500 engineers in total. As VP of Engineering and Site Leader at Experian, he established the Global Innovation Center in Hyderabad, growing it to 600+ professionals in under three years, and led engineering for Ascend, its cloud-native big data and credit analytics platform.",
       },
       {
         // 27 Nov 2026: designation, company, bio and photo as in his doc (bios/saurabh-bali/2026-11-27_bio-photo.docx),
         // the photo cropped to 4:5. "Ensemble Global" is his wording; the logo wall keeps Ensemble's logo.
         name: "Saurabh Bali",
-        role: "India Leader and VP, Global Strategy",
+        role: "India Leader and Vice President of Global Strategy",
         company: "Ensemble Global",
         photo: "/speakers/saurabh-bali.jpg",
-        bio: "Saurabh Bali is India Leader and Vice President of Global Strategy at Ensemble Global, where he heads the company’s India GCC. With over 25 years in healthcare operations, he has built, scaled and led Global Capability Centres in India. Earlier, he spent over six years at R1 RCM, rising from Hyderabad Site Head to Vice President, India Operations.",
+        bio: "Saurabh Bali is India Leader and Vice President of Global Strategy at Ensemble Global. He spearheaded the establishment of Ensemble Health Partners’ India GCC and scaled it to about 1,800 professionals across healthcare operations and technology in just 15 months. With deep expertise in building and scaling global operations, developing leadership and driving business transformation, he focuses on strengthening India’s strategic contribution to Ensemble’s global business. He was recently honoured with the GCC Leadership Excellence Award and named among Hyderabad’s Top 50 GCC Leaders.",
       },
       {
         name: "Srinivas “Sunny” Dasari",
-        role: "Vice President R&D and Site Leader",
+        role: "Vice President, R&D and Site Leader",
         company: "WS Audiology",
         photo: "/speakers/srinivas-dasari.jpg",
         linkedin: "https://www.linkedin.com/in/dasari22",
-        bio: "Srinivas “Sunny” Dasari is Vice President R&D and Site Leader at WS Audiology in Hyderabad. A technology executive with over 15 years in customer-facing digital products, he previously served as Senior Director R&D at WS Audiology in Copenhagen. At Cigna, he led 110 engineers across mobile, web and API teams, building 25 digital applications serving 14 million customers in 30 countries, including Coach by Cigna with Samsung.",
+        bio: "Srinivas “Sunny” Dasari is Vice President, R&D and Site Leader at WS Audiology, where he leads the Hyderabad R&D Centre of Excellence of the global hearing aid company behind Signia and Widex. A technology executive with 15 years in customer-facing digital products, he specialises in designing, building and automating software, and in turning emerging technologies into practical tools for his teams. He was previously Senior Director of R&D at WS Audiology in Copenhagen. At Cigna in the US, he led 110 engineers and built 25 digital applications serving 14 million customers in 30 countries, including the flagship myCigna app.",
       },
       {
         // 26 Nov (organisers): Amith is on the technology panel as well as a host
         name: "Amith Krishnan",
-        role: "Founder and CXO",
+        role: "Co-founder and CXO",
         company: "Viamagus",
         photo: "/speakers/amith-krishnan.jpg",
-        bio: "Amith Krishnan is Founder and Chief Experience Officer of Viamagus, which he set up in 2012 as a specialist consultancy in user research, UX design and interface engineering for digital financial products. A product leader with over 18 years’ experience across BFSI and fintech, he was previously Head of Product Management at Kuliza and Product Manager & Consultant at Commodities Engineering. He began his career at Eka Software Solutions, rising from software engineer to Principal Consultant in Luxembourg.",
+        bio: "Amith Krishnan is Co-founder and Chief Experience Officer of Viamagus, where he leads applied AI, helping enterprises use AI agents to run business processes and modernise legacy systems. He shapes Synthia AI’s architecture and its application to enterprise processes, with governance and control at the core and explainability to support human judgment. Across 18+ years, he has built and led engineering, product and consulting teams, on flagship software and enterprise solutions for multibillion-dollar commodity trading houses and leading financial institutions.",
       },
       {
         name: "Sayantan Bose",
-        role: "Managing Director – Clients & Markets",
+        role: "Managing Director, Clients and Markets",
         company: "Protiviti India",
         photo: "/speakers/sayantan-bose.jpg",
         linkedin: "https://www.linkedin.com/in/sayantan-bose-8967b817",
-        bio: "Sayantan Bose is Managing Director – Clients & Markets at Protiviti India, where he leads the firm’s GCC business across India. A consulting and advisory leader with over 26 years’ experience, including nine at EY, he sits on the CII Telangana GCC Advisory Forum and FTCCI’s ICT Committee, and co-founded Hyderabad Mavericks, ecosystem partner for The NEXT Order.",
+        bio: "Sayantan Bose is Managing Director, Clients and Markets at Protiviti India, where he leads the firm’s GCC business across India and drives growth for the South region. A consulting and advisory leader with over 26 years’ experience, he spent over nine years at EY, where he led the GCC and global alliances business for Andhra Pradesh and Telangana. He sits on the CII Telangana GCC Advisory Forum and FTCCI’s ICT Committee, and co-founded Hyderabad Mavericks, ecosystem partner for The NEXT Order.",
         part: "Moderator",
       },
     ],
@@ -228,10 +231,10 @@ const lineUp: SpeakerGroup[] = [
       },
       {
         name: "Amith Krishnan",
-        role: "Founder and CXO",
+        role: "Co-founder and CXO",
         company: "Viamagus",
         photo: "/speakers/amith-krishnan.jpg",
-        bio: "Amith Krishnan is Founder and Chief Experience Officer of Viamagus, which he set up in 2012 as a specialist consultancy in user research, UX design and interface engineering for digital financial products. A product leader with over 18 years’ experience across BFSI and fintech, he was previously Head of Product Management at Kuliza and Product Manager & Consultant at Commodities Engineering. He began his career at Eka Software Solutions, rising from software engineer to Principal Consultant in Luxembourg.",
+        bio: "Amith Krishnan is Co-founder and Chief Experience Officer of Viamagus, where he leads applied AI, helping enterprises use AI agents to run business processes and modernise legacy systems. He shapes Synthia AI’s architecture and its application to enterprise processes, with governance and control at the core and explainability to support human judgment. Across 18+ years, he has built and led engineering, product and consulting teams, on flagship software and enterprise solutions for multibillion-dollar commodity trading houses and leading financial institutions.",
       },
       {
         name: "Sachin Talwar",
