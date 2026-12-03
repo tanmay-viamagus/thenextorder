@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { allSpeakers, speakerGroups } from "@/content/speakers";
 import { findRelevant, relevantDetail } from "@/content/relevant";
+import { DELEGATE, stageRole, type Role } from "@/content/roles";
 import { listName } from "@/content/rsvp";
 import { sql } from "@/lib/db";
 import type { Reply } from "@/lib/rsvp";
@@ -40,6 +41,8 @@ export type Guest = {
   list: string;
   /** e.g. "Moderator · Technology panel", for the people on stage */
   part: string | null;
+  /** what they are at the event, e.g. "Panellist · Hiring panel", or "Delegate" (content/roles.ts); more than one for someone with two parts */
+  roles: Role[];
   /** ISO time of arrival, or null */
   arrivedAt: string | null;
   /** on the organisers' relevant list (content/relevant.ts), matched by email or name */
@@ -112,6 +115,7 @@ export async function listGuests(): Promise<Guest[]> {
       const already = guests.find((x) => x.key === key);
       if (already) {
         already.part = [already.part, [p.part, g.title].filter(Boolean).join(" · ")].filter(Boolean).join("; ");
+        already.roles.push(stageRole(g.title, p.part));
         continue;
       }
       guests.push({
@@ -126,6 +130,7 @@ export async function listGuests(): Promise<Guest[]> {
         reply: null,
         list: "On stage",
         part: [p.part, g.title].filter(Boolean).join(" · "),
+        roles: [stageRole(g.title, p.part)],
         arrivedAt: at(key),
         ...relevance({ name: p.name, email: "" }),
       });
@@ -147,6 +152,7 @@ export async function listGuests(): Promise<Guest[]> {
       reply: r.reply,
       list: listName(r.source),
       part: null,
+      roles: [DELEGATE],
       arrivedAt: at(key),
       ...relevance(r),
     });
@@ -165,6 +171,7 @@ export async function listGuests(): Promise<Guest[]> {
         reply: null,
         list: "Walk-in",
         part: null,
+        roles: [DELEGATE],
         arrivedAt: new Date(r.arrived_at).toISOString(),
         // a relevant guest added at the desk is tagged too
         ...relevance(r),

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ViaMagusLogo } from "@/components/Brand";
+import { DELEGATE } from "@/content/roles";
 import type { Guest } from "@/lib/attendance";
 
 /**
@@ -10,7 +11,7 @@ import type { Guest } from "@/lib/attendance";
  * the desk stay in step; a tap shows at once and is saved in the background.
  * Checking a guest in sends them the welcome email (once per address).
  */
-type Filter = "all" | "yes" | "tentative" | "no" | "stage" | "walkin" | "relevant" | "here" | "waiting";
+type Filter = "all" | "yes" | "tentative" | "no" | "stage" | "panel" | "delegate" | "walkin" | "relevant" | "here" | "waiting";
 
 const FILTERS: { k: Filter; label: string }[] = [
   { k: "all", label: "Everyone" },
@@ -20,6 +21,8 @@ const FILTERS: { k: Filter; label: string }[] = [
   { k: "tentative", label: "Tentative" },
   { k: "no", label: "Said no" },
   { k: "stage", label: "On stage" },
+  { k: "panel", label: "Panellists" },
+  { k: "delegate", label: "Delegates" },
   { k: "walkin", label: "Walk-ins" },
   { k: "relevant", label: "Relevant" },
 ];
@@ -33,6 +36,8 @@ const match = (g: Guest, f: Filter) =>
   (f === "here" && !!g.arrivedAt) ||
   (f === "waiting" && !g.arrivedAt && g.reply !== "no") ||
   (f === "stage" && g.kind === "speaker") ||
+  (f === "panel" && g.roles.some((r) => r.kind === "panellist" || r.kind === "moderator")) ||
+  (f === "delegate" && g.roles.some((r) => r.kind === "delegate")) ||
   (f === "walkin" && g.kind === "walkin") ||
   (f === "relevant" && g.relevant) ||
   g.reply === f;
@@ -42,7 +47,7 @@ const digits = (s: string) => s.replace(/\D/g, "");
 
 /** Every word must match somewhere: name, company, email, phone, list or role. Numbers match phone digits too. */
 function found(g: Guest, words: string[]) {
-  const hay = fold(`${g.name} ${g.designation} ${g.organisation} ${g.email} ${g.phone} ${g.list} ${g.part ?? ""}`);
+  const hay = fold(`${g.name} ${g.designation} ${g.organisation} ${g.email} ${g.phone} ${g.list} ${g.part ?? ""} ${g.roles.map((r) => r.label).join(" ")}`);
   const phone = digits(g.phone);
   return words.every((w) => hay.includes(w) || (/^\+?[\d-]{3,}$/.test(w) && !!phone && phone.includes(digits(w))));
 }
@@ -152,6 +157,7 @@ export function CheckinDesk({ initial, failed }: { initial: Guest[]; failed: boo
         reply: null,
         list: "Walk-in",
         part: null,
+        roles: [DELEGATE],
         arrivedAt: new Date().toISOString(),
         relevant: !!j.relevant,
         relevantNote: j.relevantNote ?? "",
@@ -329,7 +335,11 @@ export function CheckinDesk({ initial, failed }: { initial: Guest[]; failed: boo
                       Relevant
                     </span>
                   ) : null}
-                  {g.kind === "speaker" ? <span className="ci__tag ci__tag--stage">{g.part || "On stage"}</span> : null}
+                  {g.roles.map((r) => (
+                    <span key={r.label} className={`ci__tag ci__tag--role ci__tag--${r.kind}`}>
+                      {r.label}
+                    </span>
+                  ))}
                   {g.reply ? <span className={`ci__tag ci__tag--${g.reply}`}>RSVP {REPLY[g.reply]}</span> : null}
                   {g.kind === "walkin" ? <span className="ci__tag">Walk-in</span> : null}
                   {g.welcomed ? <span className="ci__tag ci__tag--mail">✉ Welcome sent</span> : null}
